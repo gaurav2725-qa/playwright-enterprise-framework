@@ -24,7 +24,7 @@ public class BasePage {
     }
 
     protected void type(String selector, String text) {
-        logger.info("Typing '{}' into: {}", text, selector);
+        logger.info("Typing into: {}", selector);
         page.locator(selector).fill(text);
     }
 

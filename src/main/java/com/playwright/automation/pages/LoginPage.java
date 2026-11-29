@@ -15,9 +15,9 @@ public class LoginPage extends BasePage {
     private static final String LOGIN_BTN = "button[type='submit']";
     private static final String ERROR_MSG = ".flash.error";
 
-    @Step("Enter username: {username}")
+    @Step("Enter username")
     public LoginPage enterUsername(String username) {
-        logger.info("Entering username: {}", username);
+        logger.info("Entering username");
         type(USERNAME, username);
         return this;
     }
@@ -36,7 +36,7 @@ public class LoginPage extends BasePage {
         return new HomePage();
     }
 
-    @Step("Login as {username}")
+    @Step("Login with configured credentials")
     public HomePage loginAs(String username, String password) {
         return enterUsername(username)
                 .enterPassword(password)
