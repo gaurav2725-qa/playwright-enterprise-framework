@@ -22,9 +22,9 @@ public class LoginTest extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testValidLogin() {
         String username = ConfigManager.getInstance()
-                .get("app.username");
+                .getRequired("app.username");
         String password = ConfigManager.getInstance()
-                .get("app.password");
+                .getRequired("app.password");
 
         HomePage homePage = new LoginPage()
                 .loginAs(username, password);
@@ -60,9 +60,9 @@ public class LoginTest extends BaseTest {
     @Severity(SeverityLevel.NORMAL)
     public void testLogout() {
         String username = ConfigManager.getInstance()
-                .get("app.username");
+                .getRequired("app.username");
         String password = ConfigManager.getInstance()
-                .get("app.password");
+                .getRequired("app.password");
 
         new LoginPage()
                 .loginAs(username, password)
