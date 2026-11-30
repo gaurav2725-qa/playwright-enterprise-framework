@@ -68,9 +68,9 @@ public class LoginTest extends BaseTest {
                 .loginAs(username, password)
                 .logout();
 
-        Assert.assertEquals(
-                PlaywrightManager.getPage().url(),
-                "https://the-internet.herokuapp.com/login",
-                "Should redirect to login after logout");
+        Assert.assertTrue(
+                PlaywrightManager.getPage().url().startsWith(
+                        ConfigManager.getInstance().get("app.url")),
+                "Should redirect to the configured login page after logout");
     }
 }

@@ -71,17 +71,21 @@ public class ConfigManager {
     }
 
     public String get(String key, String defaultValue) {
+        String environmentValue = System.getenv(toEnvironmentVariable(key));
+        if (environmentValue != null && !environmentValue.isBlank()) {
+            return environmentValue;
+        }
         return properties.getProperty(key, defaultValue);
     }
 
     public int getInt(String key, int defaultValue) {
-        String value = properties.getProperty(key);
+        String value = get(key, null);
         if (value == null) return defaultValue;
         return Integer.parseInt(value.trim());
     }
 
     public boolean getBoolean(String key, boolean defaultValue) {
-        String value = properties.getProperty(key);
+        String value = get(key, null);
         if (value == null) return defaultValue;
         return Boolean.parseBoolean(value.trim());
     }
