@@ -28,6 +28,8 @@ mvn test
 
 Playwright Chromium must be installed locally (see the [Playwright Java
 installation guide](https://playwright.dev/java/docs/intro#installing-browsers)).
+The GitHub Actions workflow installs Chromium and starts the same public local
+fixture automatically; no external account or secret is required.
 The default browser is headless. Override `APP_URL`, `APP_USERNAME`,
 `APP_PASSWORD`, `BROWSER`, or `HEADLESS` through environment variables for an
 authorized target. Java does not load `.env` files automatically. Stop the
