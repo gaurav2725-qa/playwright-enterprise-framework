@@ -3,6 +3,20 @@
 Java UI automation framework using Playwright, TestNG, and Allure against the
 local login fixture in the Cypress E2E repository.
 
+## Description and workflow
+
+**Description:** A Java Playwright, TestNG, and Allure UI test project that exercises the shared local login
+fixture.
+
+**Workflow:**
+1. Start the shared fixture from the sibling Cypress repository.
+2. Run the TestNG tests using Playwright and the configured headless browser.
+3. On failures, inspect the screenshots and traces under `target/`; CI starts the
+   fixture and installs Chromium.
+
+**Run and validate:** Start the fixture with `npm run start:fixture` in `..\cypress-e2e-framework`, then
+   run `mvn test` here.
+
 ## Requirements
 
 - Java 17
