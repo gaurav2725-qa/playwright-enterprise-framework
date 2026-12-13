@@ -3,6 +3,10 @@
 Java UI automation framework using Playwright, TestNG, and Allure against the
 local login fixture in the Cypress E2E repository.
 
+This is a focused reference example, not a claim that the framework is
+production-ready. It is intentionally kept alongside the Selenium example so
+the same login journey can be compared across both tools.
+
 ## Requirements
 
 - Java 17
@@ -35,3 +39,7 @@ The default browser is headless. Override `APP_URL`, `APP_USERNAME`,
 authorized target. Java does not load `.env` files automatically. Stop the
 fixture with Ctrl+C after the run. Failure screenshots and traces are generated
 under `target/`.
+
+The portfolio-level rationale for keeping Playwright and Selenium equally
+visible is documented in the
+[quality engineering strategy](https://github.com/gaurav2725-qa/devops-cicd-framework/blob/master/docs/quality-engineering-strategy.md#ui-framework-comparison).
